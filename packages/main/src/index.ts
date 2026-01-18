@@ -7,7 +7,11 @@ import {hardwareAccelerationMode} from './modules/HardwareAccelerationModule.js'
 import {autoUpdater} from './modules/AutoUpdater.js';
 import {allowInternalOrigins} from './modules/BlockNotAllowdOrigins.js';
 import {allowExternalUrls} from './modules/ExternalUrls.js';
+import { app, BrowserWindow, ipcMain } from 'electron'
 
+ipcMain.on('close-app', () => {
+  app.quit();
+});
 
 export async function initApp(initConfig: AppInitConfig) {
   const moduleRunner = createModuleRunner()
