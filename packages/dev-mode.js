@@ -25,9 +25,20 @@ process.env.MODE = mode;
 const rendererWatchServer = await createServer({
   mode,
   root: path.resolve('packages/renderer'),
+  server: {
+    host: '127.0.0.1',
+    port: 5173,
+  },
 });
 
 await rendererWatchServer.listen();
+const devServerUrl = rendererWatchServer.resolvedUrls?.local?.[0];
+if (devServerUrl) {
+  process.env.VITE_DEV_SERVER_URL = devServerUrl;
+  console.log(`[dev-mode] renderer url: ${devServerUrl}`);
+} else {
+  console.warn('[dev-mode] renderer url not available');
+}
 
 
 /**
