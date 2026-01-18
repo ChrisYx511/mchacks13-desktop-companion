@@ -1,0 +1,24 @@
+.friend-page {
+  display: flex;
+  gap: 20px;
+  height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #e0f7ff 0%, #fff5e6 100%);
+}
+
+.friends-panel {
+  flex: 1;
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 3px solid #ffccb2;
+  overflow-y: auto;
+}
+
+.chat-panel {
+  flex: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
